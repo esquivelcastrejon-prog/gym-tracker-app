@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Gym Tracker</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app">
+      <header class="app__header">
+        <h1>🏋️ Gym Tracker</h1>
+        <p>Registra entrenamientos y evolución corporal en un solo lugar.</p>
+      </header>
+
+      <section class="card">
+        <h2>Nuevo entrenamiento</h2>
+        <form id="workout-form">
+          <div class="field-grid">
+            <label>
+              Fecha *
+              <input type="date" id="workoutDate" required />
+            </label>
+
+            <label>
+              Ejercicio *
+              <input type="text" id="exercise" required placeholder="Sentadilla" />
+            </label>
+
+            <label>
+              Peso levantado (kg) *
+              <input type="number" id="liftedWeight" step="0.5" min="0" required placeholder="80" />
+            </label>
+
+            <label>
+              Repeticiones *
+              <input type="number" id="reps" min="1" required placeholder="10" />
+            </label>
+
+            <label>
+              Series *
+              <input type="number" id="sets" min="1" required placeholder="4" />
+            </label>
+
+            <label>
+              Peso corporal (kg)
+              <input type="number" id="workoutBodyWeight" step="0.1" min="0" placeholder="70" />
+            </label>
+
+            <label>
+              % de grasa
+              <input type="number" id="workoutBodyFat" step="0.1" min="0" max="100" placeholder="18" />
+            </label>
+          </div>
+
+          <label>
+            Notas
+            <textarea id="notes" rows="3" placeholder="¿Cómo te sentiste hoy?"></textarea>
+          </label>
+
+          <button type="submit" class="btn btn--primary">Guardar entrenamiento</button>
+        </form>
+      </section>
+
+      <section class="card">
+        <div class="history-header">
+          <h2>Historial de entrenamientos</h2>
+          <p id="workout-count">0 registros</p>
+        </div>
+        <div id="workout-list" class="item-list"></div>
+      </section>
+
+      <section class="card">
+        <h2>📊 Progreso corporal</h2>
+        <p class="section-help">Registra tus medidas corporales para seguir tu evolución con gráficos.</p>
+
+        <form id="body-progress-form">
+          <div class="field-grid">
+            <label>
+              Fecha *
+              <input type="date" id="progressDate" required />
+            </label>
+
+            <label>
+              Peso corporal (kg) *
+              <input type="number" id="progressWeight" step="0.1" min="0" required placeholder="70" />
+            </label>
+
+            <label>
+              % de grasa *
+              <input type="number" id="progressBodyFat" step="0.1" min="0" max="100" required placeholder="18" />
+            </label>
+
+            <label>
+              Cintura (cm) *
+              <input type="number" id="waist" step="0.1" min="0" required placeholder="82" />
+            </label>
+
+            <label>
+              Bíceps (cm) *
+              <input type="number" id="biceps" step="0.1" min="0" required placeholder="34" />
+            </label>
+
+            <label>
+              Cuádriceps (cm) *
+              <input type="number" id="quadriceps" step="0.1" min="0" required placeholder="55" />
+            </label>
+
+            <label>
+              Altura (cm) *
+              <input type="number" id="height" step="0.1" min="0" required placeholder="175" />
+            </label>
+          </div>
+
+          <button type="submit" class="btn btn--primary">Guardar progreso corporal</button>
+        </form>
+      </section>
+
+      <section class="card">
+        <div class="history-header">
+          <h2>Historial corporal</h2>
+          <p id="progress-count">0 registros</p>
+        </div>
+        <div id="progress-list" class="item-list"></div>
+      </section>
+
+      <section class="card">
+        <h2>Gráficos de progreso</h2>
+        <p class="section-help">Visualización ordenada por fecha para detectar tendencias fácilmente.</p>
+        <div class="chart-grid">
+          <article class="chart-card"><h3>Peso corporal</h3><canvas id="weightChart"></canvas></article>
+          <article class="chart-card"><h3>% de grasa</h3><canvas id="bodyFatChart"></canvas></article>
+          <article class="chart-card"><h3>Cintura</h3><canvas id="waistChart"></canvas></article>
+          <article class="chart-card"><h3>Bíceps</h3><canvas id="bicepsChart"></canvas></article>
+          <article class="chart-card"><h3>Cuádriceps</h3><canvas id="quadricepsChart"></canvas></article>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>Estimación de tipo de cuerpo</h2>
+        <p id="somatotype-result" class="somatotype-result">Añade registros corporales para calcular una estimación.</p>
+        <p class="disclaimer">
+          Esta clasificación (ectomorfo, mesomorfo, endomorfo) es una referencia aproximada basada en reglas
+          simples de composición corporal. No es un diagnóstico médico ni una evaluación científica exacta.
+        </p>
+      </section>
+    </main>
+
+    <template id="workout-item-template">
+      <article class="item-card">
+        <div class="item-card__top">
+          <h3 class="item-card__title"></h3>
+          <button class="btn btn--danger" type="button">Eliminar</button>
+        </div>
+        <p class="item-card__date"></p>
+        <ul class="item-card__stats"></ul>
+        <p class="item-card__notes"></p>
+      </article>
+    </template>
+
+    <template id="progress-item-template">
+      <article class="item-card">
+        <div class="item-card__top">
+          <h3 class="item-card__title">Registro corporal</h3>
+          <button class="btn btn--danger" type="button">Eliminar</button>
+        </div>
+        <p class="item-card__date"></p>
+        <ul class="item-card__stats"></ul>
+      </article>
+    </template>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="script.js"></script>
+  </body>
+</html>
